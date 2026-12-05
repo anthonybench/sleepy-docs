@@ -1,0 +1,4 @@
+  <link rel="start" href="{{ base }}/opds" type="{{ navigation_type }}"/>
+  <link rel="search" href="{{ base }}/opds/opensearch.xml" type="application/opensearchdescription+xml"/>
+  <link rel="search" href="{{ base }}/opds/search?q={searchTerms}" type="application/atom+xml"/>
+  <author><name>{{ catalog_title }}</name></author>

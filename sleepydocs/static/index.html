@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1e1e2e">
+  <title>SleepyDocs</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e1e2e'/%3E%3Cpath d='M20.5 7.5a9 9 0 1 0 4 16.6A10 10 0 0 1 20.5 7.5z' fill='%23cba6f7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="shell" id="shell">
+    <aside class="sidebar" id="sidebar">
+      <header class="brand">
+        <a href="#/" class="brand-link">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M20.5 7.5a9 9 0 1 0 4 16.6A10 10 0 0 1 20.5 7.5z"/></svg>
+          <span class="brand-name" id="brand-name">SleepyDocs</span>
+        </a>
+        <span class="brand-count" id="doc-count"></span>
+      </header>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search documents" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </label>
+      <nav class="tree" id="tree" aria-label="Documents"></nav>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="doc-header" id="doc-header">
+        <button class="icon-button menu-button" id="menu-button" aria-label="Show documents">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="doc-title">
+          <div class="crumbs" id="crumbs"></div>
+          <h1 class="filename" id="filename"></h1>
+        </div>
+        <div class="doc-meta">
+          <span class="kind-pill" id="kind-pill"></span>
+          <span class="meta-text" id="meta-text"></span>
+          <a class="button" id="raw-link" target="_blank" rel="noopener">Original</a>
+          <a class="button button-accent" id="epub-link">EPUB</a>
+        </div>
+      </header>
+      <section class="viewer" id="viewer"></section>
+    </main>
+    <div class="scrim" id="scrim"></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:sleepydocs:{{ feed_id }}</id>
+  <title>{{ title }}</title>
+  <updated>{{ now }}</updated>
+  <link rel="self" href="{{ base }}{{ request.url.path }}" type="{{ acquisition_type }}"/>
+  <link rel="up" href="{{ base }}{{ parent_url }}" type="{{ navigation_type }}"/>
+{% if next_url %}  <link rel="next" href="{{ next_url }}" type="{{ acquisition_type }}"/>
+{% endif %}{% if previous_url %}  <link rel="previous" href="{{ previous_url }}" type="{{ acquisition_type }}"/>
+{% endif %}{% include "opds/_head.xml" %}
+{% for name in subfolders or [] %}{% set path = (folder ~ "/" ~ name) if folder else name %}
+  <entry>
+    <title>{{ name }}/</title>
+    <id>urn:sleepydocs:browse:{{ path }}</id>
+    <updated>{{ now }}</updated>
+    <content type="text">Folder</content>
+    <link rel="subsection" href="{{ base }}/opds/browse/{{ quote(path) }}" type="{{ acquisition_type }}"/>
+  </entry>
+{% endfor %}{% for document in documents %}
+  <entry>
+    <title>{{ document.name }}</title>
+    <id>urn:sleepydocs:doc:{{ document.path }}</id>
+    <updated>{{ isoTime(document.mtime) }}</updated>
+    <author><name>{{ document.folder or "/" }}</name></author>
+    <dc:format xmlns:dc="http://purl.org/dc/terms/">{{ document.kind }}</dc:format>
+    <content type="text">{{ document.path }} · {{ humanSize(document.size) }}</content>
+    <link rel="http://opds-spec.org/acquisition" href="{{ base }}/epub/{{ quote(document.path) }}" type="application/epub+zip" title="EPUB"/>
+{% if document.kind == "pdf" %}    <link rel="http://opds-spec.org/acquisition" href="{{ base }}/raw/{{ quote(document.path) }}" type="application/pdf" title="Original PDF"/>
+{% endif %}  </entry>
+{% endfor %}</feed>

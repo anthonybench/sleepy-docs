@@ -1,0 +1,9 @@
+Groceries
+=========
+
+- oat milk
+- coffee beans (the good ones)
+- rice, 5kg
+
+Plain text keeps its line breaks and   spacing
+in the web app, and becomes simple paragraphs on the Kobo.

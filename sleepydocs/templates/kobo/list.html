@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · {{ heading }}</title>
+<style>
+  body { font-family: sans-serif; font-size: 1.15em; margin: 0; padding: 0.6em; color: #000; background: #fff; }
+  h1 { font-size: 1.3em; margin: 0.2em 0 0.5em; }
+  h1 a { color: #000; text-decoration: none; }
+  form { display: block; margin: 0 0 0.6em; }
+  input[type=text] { font-size: 1.1em; width: 68%; padding: 0.4em; border: 2px solid #000; }
+  input[type=submit] { font-size: 1.1em; padding: 0.4em 0.8em; border: 2px solid #000; background: #fff; }
+  h2 { font-size: 1.05em; border-bottom: 2px solid #000; padding-bottom: 0.2em; margin: 0.8em 0 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-bottom: 1px solid #999; }
+  li a { display: block; padding: 0.75em 0.2em; color: #000; text-decoration: none; }
+  .name { font-weight: bold; word-wrap: break-word; }
+  .meta { display: block; font-size: 0.8em; color: #333; margin-top: 0.15em; word-wrap: break-word; }
+  .alt { padding: 0 0.2em 0.6em; font-size: 0.85em; }
+  .alt a { color: #000; }
+  .pager { margin: 1em 0; text-align: center; }
+  .pager a { display: inline-block; border: 2px solid #000; padding: 0.4em 1em; margin: 0 0.3em; color: #000; text-decoration: none; }
+  .empty { padding: 1em 0.2em; }
+</style>
+</head>
+<body>
+<h1><a href="/kobo">{{ title }}</a></h1>
+<form action="/kobo/search" method="get">
+  <input type="text" name="q" value="{{ query }}" placeholder="Search file names">
+  <input type="submit" value="Search">
+</form>
+<h2>{{ heading }}</h2>
+<ul>
+{% if parent_url %}  <li><a href="{{ parent_url }}"><span class="name">&larr; Up</span></a></li>
+{% endif %}{% for name, url in subfolders %}  <li><a href="{{ url }}"><span class="name">{{ name }}/</span><span class="meta">Folder</span></a></li>
+{% endfor %}{% for document in documents %}  <li>
+    <a href="/epub/{{ quote(document.path) }}"><span class="name">{{ document.name }}</span><span class="meta">{{ document.folder or "/" }} · {{ humanSize(document.size) }}</span></a>
+{% if document.kind == "pdf" %}    <div class="alt"><a href="/raw/{{ quote(document.path) }}">Original PDF</a></div>
+{% endif %}  </li>
+{% endfor %}</ul>
+{% if not documents and not subfolders %}<p class="empty">{% if query %}No documents match.{% else %}Nothing here yet.{% endif %}</p>{% endif %}
+{% if next_url or previous_url %}<div class="pager">
+{% if previous_url %}  <a href="{{ previous_url }}">&larr; Prev</a>
+{% endif %}  Page {{ page }} / {{ pages }}
+{% if next_url %}  <a href="{{ next_url }}">Next &rarr;</a>
+{% endif %}</div>{% endif %}
+</body>
+</html>

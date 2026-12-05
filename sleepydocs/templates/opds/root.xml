@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:sleepydocs:root</id>
+  <title>{{ catalog_title }}</title>
+  <updated>{{ now }}</updated>
+  <link rel="self" href="{{ base }}/opds" type="{{ navigation_type }}"/>
+{% include "opds/_head.xml" %}
+  <entry>
+    <title>Browse folders</title>
+    <id>urn:sleepydocs:browse:</id>
+    <updated>{{ now }}</updated>
+    <content type="text">The library, folder by folder.</content>
+    <link rel="subsection" href="{{ base }}/opds/browse" type="{{ acquisition_type }}"/>
+  </entry>
+  <entry>
+    <title>All documents</title>
+    <id>urn:sleepydocs:all</id>
+    <updated>{{ now }}</updated>
+    <content type="text">{{ count }} documents, A–Z by path.</content>
+    <link rel="subsection" href="{{ base }}/opds/all" type="{{ acquisition_type }}"/>
+  </entry>
+  <entry>
+    <title>Recently changed</title>
+    <id>urn:sleepydocs:recent</id>
+    <updated>{{ now }}</updated>
+    <content type="text">Newest additions and edits first.</content>
+    <link rel="http://opds-spec.org/sort/new" href="{{ base }}/opds/recent" type="{{ acquisition_type }}"/>
+  </entry>
+</feed>

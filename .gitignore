@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+
+# Local scratch, sample data and test output
+_ephemeral/
+/library/
+/cache/
+
+# Locally built wheels for the Docker image (tools/vendor_convert.sh)
+vendor/*.whl
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Secrets
+.env
+.env.*

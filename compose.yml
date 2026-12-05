@@ -1,0 +1,35 @@
+# SleepyDocs on the homelab.
+#
+#   docker compose up -d --build
+#
+# Then open http://<server>:8734 in a browser, and add http://<server>:8734/opds
+# as an OPDS catalog in KOReader on each Kobo.
+
+services:
+  sleepydocs:
+    build: .
+    image: sleepydocs:latest
+    container_name: sleepydocs
+    restart: unless-stopped
+    ports:
+      - "8734:8734"
+    # Every option, at its default. See docs/configuration.md.
+    environment:
+      # Name shown in the web app, OPDS catalog and Kobo page.
+      SLEEPYDOCS_TITLE: "SleepyDocs"
+      # Convert every document to EPUB in the background so Kobo downloads are
+      # instant. "false" converts only when a document is first downloaded.
+      SLEEPYDOCS_PREWARM: "true"
+      # Set to "true" when ./library is a network share (SMB/NFS), where
+      # file-change events do not arrive.
+      SLEEPYDOCS_FORCE_POLLING: "false"
+      # Safety-net full rescan interval, in seconds.
+      SLEEPYDOCS_RESCAN_SECONDS: "300"
+    volumes:
+      # The magic folder: put documents here, in any folder structure.
+      - ./library:/library:ro
+      # Converted EPUBs. Safe to delete; it is rebuilt on demand.
+      - sleepydocs-cache:/cache
+
+volumes:
+  sleepydocs-cache:
