@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/anthonybench/sleepydocs/main/docs/assets/logo.svg" alt="SleepyDocs logo" width="96" height="96">
+<img src="docs/assets/logo.svg" alt="SleepyDocs logo" width="96" height="96">
 
 # SleepyDocs
 
@@ -11,7 +11,9 @@ folder, in any structure you like, and read them in a beautiful web app or on ev
 house.
 
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-cba6f7?style=flat-square&labelColor=1e1e2e)][license]
-[![Docker](https://img.shields.io/badge/docker-ready-89b4fa?style=flat-square&logo=docker&logoColor=89b4fa&labelColor=1e1e2e)][dockerhub]
+[![Docker pulls](https://img.shields.io/docker/pulls/sleepyboy/sleepy-docs?style=flat-square&logo=docker&logoColor=89b4fa&color=89b4fa&labelColor=1e1e2e)][dockerhub]
+[![Image size](https://img.shields.io/docker/image-size/sleepyboy/sleepy-docs/latest?style=flat-square&logo=docker&logoColor=74c7ec&color=74c7ec&labelColor=1e1e2e&label=image)][dockerhub]
+[![Docker build](https://img.shields.io/github/actions/workflow/status/anthonybench/sleepy-docs/docker.yml?branch=main&style=flat-square&logo=githubactions&logoColor=a6e3a1&labelColor=1e1e2e&label=build)][actions]
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-f9e2af?style=flat-square&logo=python&logoColor=f9e2af&labelColor=1e1e2e)][github]
 [![OPDS 1.2](https://img.shields.io/badge/OPDS-1.2-a6e3a1?style=flat-square&labelColor=1e1e2e)][docs-opds]
 [![Kobo + KOReader](https://img.shields.io/badge/Kobo-KOReader-fab387?style=flat-square&labelColor=1e1e2e)][docs-kobo]
@@ -50,16 +52,16 @@ seconds later, in the browser and on your e-readers.
 
 <table>
   <tr>
-    <td width="50%"><img src="https://raw.githubusercontent.com/anthonybench/sleepydocs/main/docs/assets/web-welcome.png" alt="Welcome screen with document counts and recent changes"></td>
-    <td width="50%"><img src="https://raw.githubusercontent.com/anthonybench/sleepydocs/main/docs/assets/web-epub.png" alt="An EPUB rendered in the web app"></td>
+    <td width="50%"><img src="docs/assets/web-welcome.png" alt="Welcome screen with document counts and recent changes"></td>
+    <td width="50%"><img src="docs/assets/web-epub.png" alt="An EPUB rendered in the web app"></td>
   </tr>
   <tr>
     <td align="center"><b>Home</b>: what's in the library and what changed</td>
     <td align="center"><b>EPUB</b>: books read right in the browser</td>
   </tr>
   <tr>
-    <td width="50%"><img src="https://raw.githubusercontent.com/anthonybench/sleepydocs/main/docs/assets/web-html.png" alt="A saved HTML manual rendered with its own styles"></td>
-    <td width="50%"><img src="https://raw.githubusercontent.com/anthonybench/sleepydocs/main/docs/assets/web-text.png" alt="A plain-text file"></td>
+    <td width="50%"><img src="docs/assets/web-html.png" alt="A saved HTML manual rendered with its own styles"></td>
+    <td width="50%"><img src="docs/assets/web-text.png" alt="A plain-text file"></td>
   </tr>
   <tr>
     <td align="center"><b>HTML</b>: saved pages keep their own look, safely sandboxed</td>
@@ -68,7 +70,7 @@ seconds later, in the browser and on your e-readers.
 </table>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/anthonybench/sleepydocs/main/docs/assets/kobo-page.png" alt="The Kobo page showing search results" width="360"><br>
+  <img src="docs/assets/kobo-page.png" alt="The Kobo page showing search results" width="360"><br>
   <b>Kobo</b>: big tap targets, high contrast and short pages, built for e-ink
 </p>
 
@@ -95,7 +97,7 @@ docker run -d --name sleepydocs \
   -v /path/to/your/docs:/library:ro \
   -v sleepydocs-cache:/cache \
   --restart unless-stopped \
-  anthonybench/sleepydocs:latest
+  sleepyboy/sleepy-docs:latest
 ```
 
 ### Docker Compose
@@ -103,7 +105,7 @@ docker run -d --name sleepydocs \
 ```yaml
 services:
   sleepydocs:
-    image: anthonybench/sleepydocs:latest
+    image: sleepyboy/sleepy-docs:latest
     container_name: sleepydocs
     restart: unless-stopped
     ports:
@@ -119,7 +121,7 @@ volumes:
 ### From source
 
 ```sh
-git clone https://github.com/anthonybench/sleepydocs.git && cd sleepydocs
+git clone https://github.com/anthonybench/sleepy-docs.git && cd sleepy-docs
 mkdir library                  # put your documents here
 docker compose up -d --build
 ```
@@ -254,19 +256,20 @@ doc.
 SleepyDocs. If you run a modified version as a network service, you must offer its source code to
 the people using it.
 
-<!-- Links: absolute so they also work on Docker Hub and in blog reposts. -->
+<!-- Relative links resolve on GitHub; .github/workflows/docker.yml makes them absolute for Docker Hub. -->
 
-[github]: https://github.com/anthonybench/sleepydocs
-[dockerhub]: https://hub.docker.com/r/anthonybench/sleepydocs
-[license]: https://github.com/anthonybench/sleepydocs/blob/main/LICENSE
-[docs]: https://github.com/anthonybench/sleepydocs/blob/main/docs/README.md
-[docs-architecture]: https://github.com/anthonybench/sleepydocs/blob/main/docs/architecture.md
-[docs-opds]: https://github.com/anthonybench/sleepydocs/blob/main/docs/opds.md
-[docs-kobo]: https://github.com/anthonybench/sleepydocs/blob/main/docs/kobo/why-koreader.md
-[docs-why]: https://github.com/anthonybench/sleepydocs/blob/main/docs/kobo/why-koreader.md
-[docs-install]: https://github.com/anthonybench/sleepydocs/blob/main/docs/kobo/install-koreader.md
-[docs-connect]: https://github.com/anthonybench/sleepydocs/blob/main/docs/kobo/connect-koreader.md
-[docs-stock]: https://github.com/anthonybench/sleepydocs/blob/main/docs/kobo/stock-browser.md
-[shot-markdown]: https://raw.githubusercontent.com/anthonybench/sleepydocs/main/docs/assets/web-markdown.png
+[github]: https://github.com/anthonybench/sleepy-docs
+[dockerhub]: https://hub.docker.com/r/sleepyboy/sleepy-docs
+[actions]: https://github.com/anthonybench/sleepy-docs/actions/workflows/docker.yml
+[license]: LICENSE
+[docs]: docs/README.md
+[docs-architecture]: docs/architecture.md
+[docs-opds]: docs/opds.md
+[docs-kobo]: docs/kobo/why-koreader.md
+[docs-why]: docs/kobo/why-koreader.md
+[docs-install]: docs/kobo/install-koreader.md
+[docs-connect]: docs/kobo/connect-koreader.md
+[docs-stock]: docs/kobo/stock-browser.md
+[shot-markdown]: docs/assets/web-markdown.png
 [sleepyconvert]: https://github.com/anthonybench/convert
 [koreader]: https://koreader.rocks
