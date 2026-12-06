@@ -24,6 +24,7 @@ Short, single-topic notes on how SleepyDocs works. Start with
 
 ## Kobo
 
+- [kobo/add-a-kobo.md](kobo/add-a-kobo.md) — start here: the checklist for each new Kobo
 - [kobo/why-koreader.md](kobo/why-koreader.md) — which reading software, and why
 - [kobo/install-koreader.md](kobo/install-koreader.md) — moving off stock reading software
 - [kobo/connect-koreader.md](kobo/connect-koreader.md) — adding the catalog in KOReader

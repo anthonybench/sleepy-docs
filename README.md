@@ -148,6 +148,8 @@ PDF support.
 
 Then browse your folders, search, and tap to download. PDFs offer both an EPUB and the original.
 
+Setting up another Kobo later? Follow the **[add-a-Kobo checklist][docs-add]**.
+
 No KOReader? Open `http://<server>:8734/kobo` in the [stock Kobo browser][docs-stock] and tap a
 document to download it straight into *My Books*.
 
@@ -267,6 +269,7 @@ the people using it.
 [docs-opds]: docs/opds.md
 [docs-kobo]: docs/kobo/why-koreader.md
 [docs-why]: docs/kobo/why-koreader.md
+[docs-add]: docs/kobo/add-a-kobo.md
 [docs-install]: docs/kobo/install-koreader.md
 [docs-connect]: docs/kobo/connect-koreader.md
 [docs-stock]: docs/kobo/stock-browser.md

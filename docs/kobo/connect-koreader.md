@@ -4,7 +4,8 @@ Do this once per Kobo. The Kobo and the server must be on the same network.
 
 ## Add the catalog
 
-1. In KOReader, turn on Wi-Fi: top menu → network (Wi-Fi icon) → enable.
+1. In KOReader, turn on Wi-Fi: top menu → **gear** tab (Settings) → **Network** →
+   **Wi-Fi connection**. KOReader also offers to turn it on when you open a catalog.
 2. Top menu → **🔍 Search** → **OPDS catalog**.
 3. Tap **+** (add catalog) and enter:
    - **Name:** `SleepyDocs`
