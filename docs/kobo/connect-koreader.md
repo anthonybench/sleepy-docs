@@ -12,6 +12,9 @@ Do this once per Kobo. The Kobo and the server must be on the same network.
    - **URL:** `http://<server>:8734/opds` (e.g. `http://192.168.1.20:8734/opds`)
 4. Save. No username or password.
 
+The URL must end in `/opds`. The bare address is the web app, and KOReader silently does
+nothing with it.
+
 Using an IP address avoids `.local` name resolution problems on the Kobo. Give
 the server a fixed IP (a DHCP reservation in your router) so the URL never
 changes.

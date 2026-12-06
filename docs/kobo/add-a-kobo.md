@@ -33,6 +33,7 @@ Not installing KOReader? Bookmark `http://<server>:8734/kobo` in the stock brows
 
 | Symptom                                    | Fix                                                                           |
 | ------------------------------------------ | ----------------------------------------------------------------------------- |
+| Tapping the catalog does nothing           | The URL must end in `/opds`. Without it KOReader gets the web app's page and ignores it. Long-press the catalog → edit. |
 | Catalog won't load, but the web app works on a phone | The Kobo may not use your local DNS. Use the server's IP in the URL. |
 | Catalog won't load anywhere                | Check the server is running: `curl http://<server>:8734/api/health`.          |
 | A document is missing from the catalog    | Hidden files and folders (leading `.`) are skipped. Otherwise wait a few seconds, or see [../watching.md](../watching.md). |
